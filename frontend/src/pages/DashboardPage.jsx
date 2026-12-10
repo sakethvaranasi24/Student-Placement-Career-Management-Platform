@@ -17,7 +17,7 @@ export default function DashboardPage() {
   if (stats.loading) return <LoadingSpinner fullPage />;
   if (stats.error) return <ErrorMessage message={stats.error} onRetry={stats.refetch} />;
 
-  const s = stats.data;
+  const s = stats.data?.data || {};
   const recent = apps.data?.data || [];
   const inInterview = interviewApps.data?.data || [];
 
@@ -34,9 +34,9 @@ export default function DashboardPage() {
       </section>
 
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        <DashboardCard icon={Briefcase} label="Applications" value={s.totalApplications} accent="bg-royal-500" />
-        <DashboardCard icon={Trophy} label="Offers received" value={s.selectedApplications} accent="bg-emerald-500" />
-        <DashboardCard icon={Percent} label="Selection rate" value={`${s.selectionRate}%`} accent="bg-teal-accent" />
+        <DashboardCard icon={Briefcase} label="Applications" value={s.totalApplications ?? 0} accent="bg-royal-500" />
+        <DashboardCard icon={Trophy} label="Offers received" value={s.selectedApplications ?? 0} accent="bg-emerald-500" />
+        <DashboardCard icon={Percent} label="Selection rate" value={`${s.selectionRate ?? 0}%`} accent="bg-teal-accent" />
       </section>
 
       {apps.error && <ErrorMessage message={apps.error} onRetry={apps.refetch} />}

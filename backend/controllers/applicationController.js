@@ -48,22 +48,24 @@ exports.createApplication = async (req, res, next) => {
     delete applicationData.resumeFileName;
     delete applicationData.resumeFilePath;
 
+    let requiredSkills = applicationData.requiredSkills;
+    if (requiredSkills === undefined) requiredSkills = [];
+    if (typeof requiredSkills === 'string') {
+      try {
+        requiredSkills = JSON.parse(requiredSkills);
+      } catch {
+        return next(new AppError('Required skills must be a valid list.', 400));
+      }
+    }
+    if (!Array.isArray(requiredSkills)) {
+      return next(new AppError('Required skills must be a valid list.', 400));
+    }
+    applicationData.requiredSkills = requiredSkills;
+
     if (req.file) {
       applicationData.resumeFileName = req.file.originalname;
       applicationData.resumeFilePath = `/uploads/resumes/${req.file.filename}`;
       const resumeBuffer = fs.readFileSync(req.file.path);
-      let requiredSkills = applicationData.requiredSkills;
-      if (typeof requiredSkills === 'string') {
-        try {
-          requiredSkills = JSON.parse(requiredSkills);
-        } catch {
-          return next(new AppError('Required skills must be a valid list.', 400));
-        }
-      }
-      if (!Array.isArray(requiredSkills)) {
-        return next(new AppError('Required skills must be a valid list.', 400));
-      }
-      applicationData.requiredSkills = requiredSkills;
       Object.assign(applicationData, await matchResumeSkills(resumeBuffer, requiredSkills));
     }
     if (applicationData.opportunityId) {

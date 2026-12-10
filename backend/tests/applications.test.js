@@ -47,6 +47,16 @@ describe('Applications API', () => {
     expect(res.body.data).not.toHaveProperty('resumeUrl');
   });
 
+  test('multipart application form stores required skills as an array when no file is supplied', async () => {
+    const res = await request(app).post('/api/applications').set('Authorization', `Bearer ${token}`)
+      .field('companyName', 'Multipart QA')
+      .field('jobTitle', 'Frontend Developer')
+      .field('employmentType', 'Job')
+      .field('requiredSkills', '[]');
+    expect(res.status).toBe(201);
+    expect(res.body.data.requiredSkills).toEqual([]);
+  });
+
   test('opportunity applications cannot bypass PDF upload with a supplied file path', async () => {
     const student = await User.findOne({ email: 'u1@test.com' });
     const opportunity = await Opportunity.create({

@@ -21,12 +21,12 @@ PASS tests/auth.test.js
 PASS tests/interviews.test.js
 
 Test Suites: 6 passed, 6 total
-Tests:       69 passed, 69 total
+Tests:       70 passed, 70 total
 Snapshots:   0 total
-Time:        41.001 s
+Time:        46.408 s
 ```
 
-**✅ 69 / 69 tests passed.**
+**✅ 70 / 70 tests passed.**
 
 ## Detailed Coverage (mapped to requirement checklist)
 
@@ -40,7 +40,7 @@ Time:        41.001 s
 | 6   | Public admin-role escalation blocked            | TC-07                             | ✅       |
 | 7   | Protected routes (no/invalid token)             | TC-09, TC-10, TC-13, TC-54, TC-60 | ✅ (401) |
 | 8   | Admin authorization (RBAC)                      | TC-25, TC-26, TC-30, TC-56        | ✅ (403) |
-| 9   | Application creation / validation               | TC-12, TC-14                      | ✅       |
+| 9   | Application creation / validation, including multipart skills parsing | TC-12, TC-14, multipart no-file regression | ✅ |
 | 10  | Application edit                                | TC-18                             | ✅       |
 | 11  | Application delete                              | TC-19                             | ✅       |
 | 12  | Search (company) & filter (status)              | TC-16, TC-17, TC-28               | ✅       |
@@ -77,6 +77,12 @@ Time:        41.001 s
 | Student registration payload                              | Frontend and backend registration flow           | ✅ Confirm password is included and verified |
 | Admin preparation question publish and student visibility | Live admin/student API request with cleanup       | ✅ Admin publish; student read; student write blocked (403) |
 | Landing page action cleanup                               | Live browser page inspection                      | ✅ Login retained; signup and dashboard CTAs removed |
+| Live REST smoke suite                                     | Authenticated admin/student API checks            | ✅ 27/27 checks passed; temporary records cleaned |
+| Student browser workflows                                 | Dashboard, opportunities, fitment, preparation, profile, settings, applications | ✅ Routes loaded; application create/edit/detail/delete worked |
+| Admin browser workflows                                   | Analytics, students, application reviews, opportunities, preparation questions | ✅ Pages loaded; temporary previous-year question published and deleted |
+| Preparation role separation                               | Admin publishes; student expands; student opens admin URL | ✅ Question details visible; no student create control; admin URL redirected |
+| Empty-student dashboard metrics                           | Live dashboard with no applications                | ✅ Shows 0 applications, 0 offers, and 0% selection |
+| Manual application skills                                 | Student form creates application with blank skills | ✅ Stored/rendered as an empty list (no literal `[]`) |
 
 ## Postman Compatibility
 
