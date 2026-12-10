@@ -1,0 +1,20 @@
+# Render.com deployment config for the CareerTrack API
+# Set these environment variables in the Render dashboard (do NOT commit secrets):
+#   MONGODB_URI, JWT_SECRET, CLIENT_URL (Vercel URL), NODE_ENV=production
+services:
+  - type: web
+    name: careertrack-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_URL
+        sync: false
